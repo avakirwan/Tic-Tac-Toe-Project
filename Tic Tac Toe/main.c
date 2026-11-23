@@ -8,6 +8,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 char num[10] = {'0','1','2','3','4','5','6','7','8','9'};
 
@@ -42,6 +43,7 @@ int win()
         return -1;
 }
 
+
 void game() // Function to draw the player's game board along with their input
 {
     printf("\n\n\tTic Tac Toe\n\n");
@@ -59,19 +61,89 @@ void game() // Function to draw the player's game board along with their input
     printf("     |     |     \n\n");
 }
 
+
+int easy(){
+    int ch;
+
+    do{
+        ch =(rand()%9)+1; //random number between 1 and 9
+
+    }while(num[ch]!='1'+(ch-1)); //check if the position is already used
+
+    return ch; //return the random number
+}
+
+
+int medium(){
+    int ch;
+
+    for(ch=1;ch<=9;ch++){ //Going through every position
+
+        if(num[ch]=='1'+(ch-1)){ //Check if the position is already used
+                num[ch]='X'; //Place X temporarilly -> next will check if this move would lead the player to win
+
+                if(win()==1){ //Check if human will win
+                    num[ch]='1'+(ch-1); //Reset position if human will win
+
+                    return ch; //Blocking the human's winning move
+                }
+
+                num[ch]='1'+(ch-1); //Reset position if no win
+        }
+    }
+    return easy(); //If there is no close wins by human - return random move
+}
+
+
 int main()
 {
+    srand(time(NULL)); //for generating random moves
 
     int player = 1, i, ch;
     char m;
+    char difficulty;
+
+    printf("Please select game difficulty (E=Easy, M=Medium, T=Tough): ");
+    scanf("%c", &difficulty);
+
+
+    //int firstPlayer;
+    //char humanSymbol, computerSymbol;
 
     do
     {
         game();
+        //Future random first player and symbol code:
+        /*firstPlayer = (rand()%2)+1; //Selecting first player - computer or human
+
+        if (rand()%2 == 0){     //Randomising who gets X or O
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        }
+        else{
+            humanSymbol = 'O';
+            computerSymbol = 'X';
+        }
+        */
+
         player = (player % 2) ? 1 : 2;
 
-        printf("Player %d, enter a number: ", player);
-        scanf("%d", &ch);
+        if(player == 1){    // If it is players turn, get position input
+            printf("Your turn, enter a number: ");
+            scanf("%d", &ch);
+        }
+        else{  //If computer's turn, get random position
+            printf("Computer's move now...");
+
+            if(difficulty == 'E' ||difficulty == 'e' ) //Checking which difficulty level
+                ch = easy();
+
+            else if(difficulty =='M'||difficulty == 'm' )
+                ch = medium();
+
+            printf("Computer selected position %d\n", ch);
+            _sleep(1000); //wait 1s
+        }
 
         m = (player == 1) ? 'X' : 'O';
 
@@ -102,9 +174,11 @@ int main()
         }
         i = win();
         player++;
+
     } while (i == -1);
 
     game();
+
     if (i == 1)
         printf("==> Player %d wins!\n", --player);
     else
