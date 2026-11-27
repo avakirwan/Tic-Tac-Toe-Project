@@ -1,8 +1,6 @@
+//board.c - Board and game rules for Tic-Tac-Toe (3x3 and 4x4)
 
-   //board.c - Board and game rules for Tic-Tac-Toe (3x3 and 4x4)
-   //Member 1: Board & Game Rules
-
-   //A win needs a complete line: 3 in a row on 3x3, 4 in a row on 4x4.
+//A win needs a complete line: 3 in a row on 3x3, 4 in a row on 4x4.
 
 #include <stdio.h>
 #include "board.h"
