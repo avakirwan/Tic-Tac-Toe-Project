@@ -6,10 +6,11 @@ static int failed = 0;
 
 static void check(const char *name, int cond)
 {
-    if (cond) 
+    if (cond) {
         printf("PASS: %s\n", name); passed++;
-    else      
+    } else {
         printf("FAIL: %s\n", name); failed++;
+    }
 }
 
 //Place a list of moves for one player
