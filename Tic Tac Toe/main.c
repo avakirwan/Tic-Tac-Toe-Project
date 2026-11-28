@@ -10,39 +10,19 @@
 #include <stdlib.h>
 #include <time.h>
 
-char num[10] = {'0','1','2','3','4','5','6','7','8','9'};
+#include "easy3x3.h"
+#include "medium3x3.h"
+#include "tough3x3.h"
+#include "win.h"
+
 
 /*
     Function to return status 1 for game over with a success,
     -1 for game in progress & 0 for game over & draw situation.
 */
 
-int win()
-{
-    if (num[1] == num[2] && num[2] == num[3])
-        return 1;
-    else if (num[4] == num[5] && num[5] == num[6])
-        return 1;
-    else if (num[7] == num[8] && num[8] == num[9])
-        return 1;
-    else if (num[1] == num[4] && num[4] == num[7])
-        return 1;
-    else if (num[2] == num[5] && num[5] == num[8])
-        return 1;
-    else if (num[3] == num[6] && num[6] == num[9])
-        return 1;
-    else if (num[1] == num[5] && num[5] == num[9])
-        return 1;
-    else if (num[3] == num[5] && num[5] == num[7])
-        return 1;
-    else if (num[1] != '1' && num[2] != '2' && num[3] != '3'
-             && num[4] != '4' && num[5] != '5' && num[6] != '6'
-             && num[7] != '7' && num[8] != '8' && num[9] != '9')
-        return 0;
-    else
-        return -1;
-}
 
+// ************* GAME DISPLAY **************
 
 void game() // Function to draw the player's game board along with their input
 {
@@ -62,87 +42,60 @@ void game() // Function to draw the player's game board along with their input
 }
 
 
-int easy(){
-    int ch;
-
-    do{
-        ch =(rand()%9)+1; //random number between 1 and 9
-
-    }while(num[ch]!='1'+(ch-1)); //check if the position is already used
-
-    return ch; //return the random number
-}
-
-
-int medium(){
-    int ch;
-
-    for(ch=1;ch<=9;ch++){ //Going through every position
-
-        if(num[ch]=='1'+(ch-1)){ //Check if the position is already used
-                num[ch]='X'; //Place X temporarilly -> next will check if this move would lead the player to win
-
-                if(win()==1){ //Check if human will win
-                    num[ch]='1'+(ch-1); //Reset position if human will win
-
-                    return ch; //Blocking the human's winning move
-                }
-
-                num[ch]='1'+(ch-1); //Reset position if no win
-        }
-    }
-    return easy(); //If there is no close wins by human - return random move
-}
-
+// ************* MAIN **************
 
 int main()
 {
     srand(time(NULL)); //for generating random moves
 
-    int player = 1, i, ch;
+    int player = 1, ch, i, game_mode, difficulty;
     char m;
-    char difficulty;
 
-    printf("Please select game difficulty (E=Easy, M=Medium, T=Tough): ");
-    scanf("%c", &difficulty);
+    printf("Select Game Mode: ");
+    printf("\n1. Player vs Player");
+    printf("\n2. Player vs Computer\n");
 
+    printf("\nEnter choice: ");
+    scanf("%d", &game_mode);
 
-    //int firstPlayer;
-    //char humanSymbol, computerSymbol;
+    if(game_mode == 2){
+        printf("\nPlease select game difficulty (1. Easy, 2. Medium, 3. Tough): ");
+        scanf("%d", &difficulty);
+    }
 
     do
     {
         game();
-        //Future random first player and symbol code:
-        /*firstPlayer = (rand()%2)+1; //Selecting first player - computer or human
-
-        if (rand()%2 == 0){     //Randomising who gets X or O
-            humanSymbol = 'X';
-            computerSymbol = 'O';
-        }
-        else{
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-        */
+        char winner;
 
         player = (player % 2) ? 1 : 2;
 
-        if(player == 1){    // If it is players turn, get position input
-            printf("Your turn, enter a number: ");
+        if(game_mode == 1){
+            printf("Player %d, enter a number: ", player);
             scanf("%d", &ch);
         }
-        else{  //If computer's turn, get random position
-            printf("Computer's move now...");
 
-            if(difficulty == 'E' ||difficulty == 'e' ) //Checking which difficulty level
-                ch = easy();
+        else{
+            if(player == 1){    // If it is players turn, get position input
+                printf("Your turn, enter a number: ");
+                scanf("%d", &ch);
+            }
+            else{  //If computer's turn, get random position
+                printf("Computer's move now...");
 
-            else if(difficulty =='M'||difficulty == 'm' )
-                ch = medium();
+                //Checking which difficulty level
+                if(difficulty == 1)
+                    ch = easy();       //easy
 
-            printf("Computer selected position %d\n", ch);
-            _sleep(1000); //wait 1s
+                else if(difficulty == 2)
+                    ch = medium();     //medium
+
+                else if(difficulty == 3)
+                    ch = best_move();   //tough
+
+                printf("Computer selected position %d\n", ch);
+                _sleep(1000);   //wait 1s
+            }
         }
 
         m = (player == 1) ? 'X' : 'O';
@@ -172,7 +125,7 @@ int main()
             while (getchar() != '\n'); //Forget what was typed
             _sleep(900); //wait 900ms
         }
-        i = win();
+        i = win(&winner);
         player++;
 
     } while (i == -1);

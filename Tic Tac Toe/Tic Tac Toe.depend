@@ -3,3 +3,52 @@
 	<stdio.h>
 	<stdlib.h>
 
+1795855720 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy3x3.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"easy3x3.h"
+	"tough3x3.h"
+
+1795854967 c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy3x3.h
+
+1795853565 c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium3x3.h
+
+1795855293 c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough3x3.h
+
+1795855312 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\main.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"easy3x3.h"
+	"medium3x3.h"
+	"tough3x3.h"
+	"win.h"
+
+1795855720 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium3x3.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"easy3x3.h"
+	"medium3x3.h"
+	"tough3x3.h"
+	"win.h"
+
+1795855050 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough3x3.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"tough3x3.h"
+	"win.h"
+
+1795858208 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\win.c
+	<stdio.h>
+	<stdlib.h>
+	<time.h>
+	"easy3x3.h"
+	"medium3x3.h"
+	"tough3x3.h"
+	"win.h"
+
+1795854358 c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\win.h
+
