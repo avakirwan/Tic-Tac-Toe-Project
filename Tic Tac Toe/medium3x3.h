@@ -3,4 +3,4 @@
 
 int medium(void);
 
-#endif
+#endif // MEDIUM3X3_H

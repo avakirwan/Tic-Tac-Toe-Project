@@ -3,4 +3,4 @@
 
 int win(char *winner);
 
-#endif
+#endif // WIN_H

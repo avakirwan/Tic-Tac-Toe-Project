@@ -31,10 +31,26 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="board - Copy.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="board - Copy.h" />
 		<Unit filename="easy3x3.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="easy3x3.h" />
+		<Unit filename="easy4x4.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="easy4x4.h" />
+		<Unit filename="game3x3.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="game3x3.h" />
+		<Unit filename="game4x4.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="game4x4.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -42,10 +58,18 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="medium3x3.h" />
+		<Unit filename="medium4x4.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="medium4x4.h" />
 		<Unit filename="tough3x3.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="tough3x3.h" />
+		<Unit filename="tough4x4.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="tough4x4.h" />
 		<Unit filename="win.c">
 			<Option compilerVar="CC" />
 		</Unit>

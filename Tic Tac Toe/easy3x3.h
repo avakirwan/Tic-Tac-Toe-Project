@@ -3,4 +3,4 @@
 
 int easy(void);
 
-#endif
+#endif // EASY3X3_H
