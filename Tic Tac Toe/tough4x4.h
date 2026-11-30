@@ -1,7 +1,7 @@
 #ifndef TOUGH4X4_H
 #define TOUGH4X4_H
 
-#include "board - Copy.h"
+#include "board.h"
 
 #define WIN_SCORE 1000
 

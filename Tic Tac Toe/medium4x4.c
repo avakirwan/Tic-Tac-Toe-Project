@@ -2,7 +2,7 @@
 #include <time.h>
 
 #include "easy4x4.h"
-#include "board - Copy.h"
+#include "board.h"
 #include "medium4x4.h"
 #include "tough3x3.h"
 

@@ -1,7 +1,7 @@
 #ifndef EASY4X4_H
 #define EASY4X4_H
 
-#include "board - Copy.h"
+#include "board.h"
 
 int easy4x4(Board *b);
 

@@ -14,7 +14,7 @@
 #include "medium3x3.h"
 #include "tough3x3.h"
 #include "win.h"
-#include "board - Copy.h"
+#include "board.h"
 #include "easy4x4.h"
 #include "medium4x4.h"
 #include "game4x4.h"

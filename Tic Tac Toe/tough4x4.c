@@ -4,7 +4,7 @@
 
 #include "tough4x4.h"
 #include "tough3x3.h"
-#include "board - Copy.h"
+#include "board.h"
 
 
 //Since the depth can't be too large, start looking at moves in this order
