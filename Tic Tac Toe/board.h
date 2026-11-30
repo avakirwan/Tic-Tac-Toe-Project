@@ -5,11 +5,16 @@
 #define MAX_SIZE 4
 #define EMPTY_CELL ' '
 
+\\the players
+#define PLAYER_X 'X'
+#define PLAYER_O 'O'
+
 //Result of a move
 typedef enum {
     MOVE_OK = 0,
     MOVE_OUT_OF_RANGE,   
-    MOVE_OCCUPIED        
+    MOVE_OCCUPIED,
+    MOVE_INVALID       \\NULL board or player that is not X or O        
 } MoveResult;
 
 //Status of the game after a turn
