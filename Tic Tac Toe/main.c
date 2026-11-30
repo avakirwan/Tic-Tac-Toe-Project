@@ -14,42 +14,18 @@
 #include "medium3x3.h"
 #include "tough3x3.h"
 #include "win.h"
+#include "board - Copy.h"
+#include "easy4x4.h"
+#include "medium4x4.h"
+#include "game4x4.h"
+#include "game3x3.h"
 
-
-/*
-    Function to return status 1 for game over with a success,
-    -1 for game in progress & 0 for game over & draw situation.
-*/
-
-
-// ************* GAME DISPLAY **************
-
-void game() // Function to draw the player's game board along with their input
-{
-    printf("\n\n\tTic Tac Toe\n\n");
-    printf("Player 1 (X)  -  Player 2 (O)\n\n");
-    printf("\n");
-
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[1], num[2], num[3]);
-    printf("_____|_____|_____\n");
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[4], num[5], num[6]);
-    printf("_____|_____|_____\n");
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[7], num[8], num[9]);
-    printf("     |     |     \n\n");
-}
-
-
-// ************* MAIN **************
 
 int main()
 {
     srand(time(NULL)); //for generating random moves
 
-    int player = 1, ch, i, game_mode, difficulty;
-    char m;
+    int game_mode, difficulty, board_size;
 
     printf("Select Game Mode: ");
     printf("\n1. Player vs Player");
@@ -58,85 +34,24 @@ int main()
     printf("\nEnter choice: ");
     scanf("%d", &game_mode);
 
+    printf("\nSelect Board Size: ");
+    printf("\n1. 3x3");
+    printf("\n2. 4x4\n");
+    printf("\nEnter choice: ");
+    scanf("%d", &board_size);
+
     if(game_mode == 2){
-        printf("\nPlease select game difficulty (1. Easy, 2. Medium, 3. Tough): ");
+        printf("\nSelect game difficulty (1. Easy, 2. Medium, 3. Tough): ");
         scanf("%d", &difficulty);
     }
 
-    do
-    {
-        game();
-        char winner;
+    if(board_size == 2){
+        game_4x4(game_mode, difficulty);
+        return 0;
+    }
 
-        player = (player % 2) ? 1 : 2;
-
-        if(game_mode == 1){
-            printf("Player %d, enter a number: ", player);
-            scanf("%d", &ch);
-        }
-
-        else{
-            if(player == 1){    // If it is players turn, get position input
-                printf("Your turn, enter a number: ");
-                scanf("%d", &ch);
-            }
-            else{  //If computer's turn, get random position
-                printf("Computer's move now...");
-
-                //Checking which difficulty level
-                if(difficulty == 1)
-                    ch = easy();       //easy
-
-                else if(difficulty == 2)
-                    ch = medium();     //medium
-
-                else if(difficulty == 3)
-                    ch = best_move();   //tough
-
-                printf("Computer selected position %d\n", ch);
-                _sleep(1000);   //wait 1s
-            }
-        }
-
-        m = (player == 1) ? 'X' : 'O';
-
-        if (ch == 1 && num[1] == '1')
-            num[1] = m;
-        else if (ch == 2 && num[2] == '2')
-            num[2] = m;
-        else if (ch == 3 && num[3] == '3')
-            num[3] = m;
-        else if (ch == 4 && num[4] == '4')
-            num[4] = m;
-        else if (ch == 5 && num[5] == '5')
-            num[5] = m;
-        else if (ch == 6 && num[6] == '6')
-            num[6] = m;
-        else if (ch == 7 && num[7] == '7')
-            num[7] = m;
-        else if (ch == 8 && num[8] == '8')
-            num[8] = m;
-        else if (ch == 9 && num[9] == '9')
-            num[9] = m;
-        else
-        {
-            printf("Invalid move ");
-            player--;
-            while (getchar() != '\n'); //Forget what was typed
-            _sleep(900); //wait 900ms
-        }
-        i = win(&winner);
-        player++;
-
-    } while (i == -1);
-
-    game();
-
-    if (i == 1)
-        printf("==> Player %d wins!\n", --player);
-    else
-        printf("==> Game draw\n");
-
-    getchar(); // Wait for user input before exiting
-    return 0;
+    if(board_size == 1){
+        game_3x3(game_mode, difficulty);
+        return 0;
+    }
 }

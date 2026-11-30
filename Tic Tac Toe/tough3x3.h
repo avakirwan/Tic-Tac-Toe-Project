@@ -10,6 +10,6 @@ extern char player_symbol;
 int moves_left(void);
 int evaluate(void);
 int minimax(int depth, int turn);
-int best_move(void);
+int tough(void);
 
-#endif
+#endif // TOUGH3X3_H

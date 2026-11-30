@@ -35,7 +35,7 @@ int evaluate(){
 
 }
 
-/* Examines all possible moves and returns the best score.
+/* Looks at all possible moves and returns the best score.
    Depth is used for the computer to win as quick as possible.  */
 int minimax(int depth, int turn){
     int score = evaluate();
@@ -88,8 +88,8 @@ int minimax(int depth, int turn){
 }
 
 //Checks all available positions and returns the highest score
-int best_move(){
-    int best_score = -1000, best_move = 0; //stores highest score & position of best move
+int tough(){
+    int best_score = -1000, tough = 0; //stores highest score & position of best move
 
     for(int i = 1; i <= 9; i++){
 
@@ -100,10 +100,10 @@ int best_move(){
 
             if(move_val > best_score){ //update variables with best score & move
                 best_score = move_val;
-                best_move = i;
+                tough = i;
             }
         }
     }
-    return best_move;
+    return tough;
 }
 
