@@ -197,6 +197,19 @@ int ui_ask_difficulty()
     return menu_screen("Computer difficulty", options, 3);
 }
 
+//asks how long the tournament is - returns 3, 5 or 7
+int ui_ask_series_length()
+{
+    char options[3][30] = { "Best of 3", "Best of 5", "Best of 7" };
+    int choice = menu_screen("Tournament length", options, 3);//1, 2 or 3
+
+    switch (choice) {//turn the button number into games
+        case 1:  return 3;//button 1 = best of 3
+        case 2:  return 5;
+        default: return 7;
+    }
+}
+
 //player type a name (letters, numbers and spaces only, max 20)
 void ui_read_name(const char title[], char name[], const char default_name[])
 {
@@ -275,6 +288,26 @@ void ui_read_name(const char title[], char name[], const char default_name[])
     }
 }
 
+//screen before each tournament game: shows game number and who is x and o
+void ui_show_game_header(int game_number, int series_length,
+                         const Player *first_player, const Player *second_player)
+{
+    while (1) {//repeat until start is clicked
+        check_close();
+        BeginDrawing();
+        ClearBackground(RAYWHITE);//wipe the screen
+        draw_title(TextFormat("Game %d of %d", game_number, series_length));//e.g. game 1 of 3
+        draw_centered(TextFormat("X:  %s", first_player->name),  200, 34, x_colour);//who is X
+        draw_centered(TextFormat("O:  %s", second_player->name), 260, 34, o_colour);//who is O
+        draw_centered("X goes first", 340, 24, DARKGRAY);//reminder
+        if (bottom_button("Start")) {//start clicked
+            EndDrawing();
+            return;
+        }
+        EndDrawing();//show the frame
+    }
+}
+
 //shows the board and waits for the player to click a square
 //returns the number of the square clicked
 int ui_ask_move(const Board *board, const Player *player)
@@ -344,6 +377,72 @@ void ui_show_game_result(const Board *board, GameStatus status, const Player *wi
             return;//leave this screen
         }
         EndDrawing();
+    }
+}
+
+//shows the tournament scores
+void ui_show_scoreboard(const Player *player1, const Player *player2,
+                        int draws, int games_played, int series_length)
+{
+    Rectangle score_card;//white box behind scores
+    int name_left, score_left;//x positions for names and scores
+
+    score_card.x = (window_width - 560) / 2.0f;//left edge (centred)
+    score_card.y = 190;//top edge
+    score_card.width  = 560;//width
+    score_card.height = 230;//height
+
+    name_left  = (int)score_card.x + 30;//x position for names
+    score_left = (int)(score_card.x + score_card.width) - 60;//x position for scores
+
+    while (1) {//repeat until Continue is clicked
+        check_close();//stop if the window was closed
+        BeginDrawing();//start drawing
+        ClearBackground(RAYWHITE);//wipe the screen
+        draw_title("Scoreboard");//title bar
+
+        draw_centered(TextFormat("Games played: %d of %d", games_played, series_length),//games so far
+                      130, 26, DARKGRAY);
+
+        DrawRectangleRounded(score_card, 0.1f, 8, WHITE);
+        DrawRectangleRoundedLines(score_card, 0.1f, 8, DARKGRAY);
+
+        DrawText(player1->name, name_left, 220, 30, BLACK);//player 1 name
+        DrawText(TextFormat("%d", player1->wins), score_left, 220, 30, BLACK);//player 1 wins
+        DrawText(player2->name, name_left, 290, 30, BLACK);//player 2 name
+        DrawText(TextFormat("%d", player2->wins), score_left, 290, 30, BLACK);//player 2 wins
+        DrawText("Draws", name_left, 360, 30, GRAY);//draws label
+        DrawText(TextFormat("%d", draws), score_left, 360, 30, GRAY);//no. of draws
+
+        if (bottom_button("Continue")) {//continue clicked
+            EndDrawing();//finish the frame
+            return;//leave this screen
+        }
+        EndDrawing();//show the frame
+    }
+}
+
+//shows who won the tournament (winner is NULL for a draw)
+void ui_show_tournament_winner(const Player *winner)
+{
+    while (1) {//repeat until the button is clicked
+        check_close();//stop if the window was closed
+        BeginDrawing();//start drawing
+        ClearBackground(RAYWHITE);//wipe the screen
+        draw_title("Tournament over");//title bar
+
+        if (winner != NULL) {//there is a winner
+            draw_centered(winner->name, 230, 48, GOLD);//winner's name
+            draw_centered("wins the tournament!", 300, 34, DARKGRAY);
+        } else {//scores were level
+            draw_centered("It's a draw!", 260, 48, DARKGRAY);
+        }
+
+        if (bottom_button("Main menu")) {//button clicked
+            EndDrawing();//finish the frame
+            return;//go back to the menu
+        }
+        EndDrawing();//show the frame
     }
 }
 
