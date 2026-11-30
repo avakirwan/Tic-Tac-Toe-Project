@@ -142,6 +142,68 @@ void play_single_game()
     play_game(board_size, &player1, &player2, difficulty);//play the game
 }
 
+//menu option 2: best of 3, 5 or 7
+//win = 1 point, draw = 0 points, players swap who goes first each game
+//stops early when 1 player cant catch up
+void play_tournament()
+{
+    Player player1, player2;//2 users
+    Player *first_player, *second_player, *temporary;//who goes first this game (temporary is for swapping)
+    int board_size, difficulty;//board size and difficulty
+    int length;//3, 5 or 7 games
+    int games_played = 0;//games played so far
+    int draws = 0;//number of draws
+    int remaining;//games left
+    int result;//result of 1 game
+    int finished = 0;//1 when the tournament is over
+
+    setup_match(&board_size, &difficulty, &player1, &player2);//asks all questions
+    length = ui_ask_series_length();//best of 3, 5 or 7
+
+    first_player  = &player1;//player 1 goes first in game 1
+    second_player = &player2;
+
+    while (finished == 0) {//keep playing until finished
+
+        first_player->mark  = 'X';//whoever goes first is x
+        second_player->mark = 'O';//other is o
+
+        ui_show_game_header(games_played + 1, length, first_player, second_player);//"game 1 of 3" screen
+
+        result = play_game(board_size, first_player, second_player, difficulty);//play 1 game
+        games_played++;//1 more game played
+
+        if (result == 1) {//first player won
+            first_player->wins++;
+        } else if (result == 2) {//second player won
+            second_player->wins++;
+        } else {//draw
+            draws++;
+        }
+
+        ui_show_scoreboard(&player1, &player2, draws, games_played, length);//show scores
+
+        remaining = length - games_played;//games left
+        if (remaining == 0 ||//no games left or
+            player1.wins > player2.wins + remaining ||//player 2 cant catch up or
+            player2.wins > player1.wins + remaining) {//player 1 cant catch up
+            finished = 1;//tournament over
+        } else {//keep going:
+            temporary     = first_player;//swap who goes first
+            first_player  = second_player;
+            second_player = temporary;
+        }
+    }
+
+    if (player1.wins > player2.wins) {//player 1 has more wins
+        ui_show_tournament_winner(&player1);
+    } else if (player2.wins > player1.wins) {//player 2 has more wins
+        ui_show_tournament_winner(&player2);
+    } else {//same number of wins
+        ui_show_tournament_winner(NULL);//tournament draw
+    }
+}
+
 //program start:
 int main()
 {
@@ -157,10 +219,13 @@ int main()
             case menu_single://1. single game
                 play_single_game();
                 break;
-            case menu_tutorial://2. how to play
+            case menu_tournament://2. tournament
+                play_tournament();
+                break;  
+            case menu_tutorial://3. how to play
                 ui_show_tutorial();
                 break;
-            case menu_quit://3. quit
+            case menu_quit://4. quit
                 break;
         }
     } while (choice != menu_quit);//stop when quit is clicked
