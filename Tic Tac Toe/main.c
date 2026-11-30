@@ -104,7 +104,7 @@ void setup_match(int *board_size, int *difficulty, Player *player1, Player *play
     int mode;//1 = player vs player, 2 = player vs computer
 
     *board_size = ui_ask_board_size();
-    mode  = ui_ask_game_mode()
+    mode  = ui_ask_game_mode();
 
     *difficulty = level_easy;//default
     if (mode == mode_player_vs_computer) {
