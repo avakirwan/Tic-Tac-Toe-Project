@@ -1,189 +1,166 @@
-/*
-    C Tic Tac Toe Game
-    Original Author: Vibhutesh Kumar Singh
-    Adapted from C++ to C by Vibhutesh Kumar Singh
-    Original Version Written in November 2013
-    Source: http://cncpp.divilabs.com/2013/11/c-tic-tac-toe-game-project-with-source.html
-*/
-
-#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
-char num[10] = {'0','1','2','3','4','5','6','7','8','9'};
+#include "board.h"
+#include "easy3x3.h"  
+#include "medium3x3.h" 
+#include "tough3x3.h" 
+#include "easy4x4.h"
+#include "medium4x4.h"
+#include "tough4x4.h"
+#include "ui.h"
 
-/*
-    Function to return status 1 for game over with a success,
-    -1 for game in progress & 0 for game over & draw situation.
-*/
+//connects the game to avas code.
 
-int win()
+//returns the square number the computer picks
+int computer_get_move(const Board *board, char computer_mark, int difficulty)
 {
-    if (num[1] == num[2] && num[2] == num[3])
-        return 1;
-    else if (num[4] == num[5] && num[5] == num[6])
-        return 1;
-    else if (num[7] == num[8] && num[8] == num[9])
-        return 1;
-    else if (num[1] == num[4] && num[4] == num[7])
-        return 1;
-    else if (num[2] == num[5] && num[5] == num[8])
-        return 1;
-    else if (num[3] == num[6] && num[6] == num[9])
-        return 1;
-    else if (num[1] == num[5] && num[5] == num[9])
-        return 1;
-    else if (num[3] == num[5] && num[5] == num[7])
-        return 1;
-    else if (num[1] != '1' && num[2] != '2' && num[3] != '3'
-             && num[4] != '4' && num[5] != '5' && num[6] != '6'
-             && num[7] != '7' && num[8] != '8' && num[9] != '9')
-        return 0;
-    else
-        return -1;
-}
+    Board board_copy;
+    int   position, row, column;
 
-
-void game() // Function to draw the player's game board along with their input
-{
-    printf("\n\n\tTic Tac Toe\n\n");
-    printf("Player 1 (X)  -  Player 2 (O)\n\n");
-    printf("\n");
-
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[1], num[2], num[3]);
-    printf("_____|_____|_____\n");
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[4], num[5], num[6]);
-    printf("_____|_____|_____\n");
-    printf("     |     |     \n");
-    printf("  %c  |  %c  |  %c\n", num[7], num[8], num[9]);
-    printf("     |     |     \n\n");
-}
-
-
-int easy(){
-    int ch;
-
-    do{
-        ch =(rand()%9)+1; //random number between 1 and 9
-
-    }while(num[ch]!='1'+(ch-1)); //check if the position is already used
-
-    return ch; //return the random number
-}
-
-
-int medium(){
-    int ch;
-
-    for(ch=1;ch<=9;ch++){ //Going through every position
-
-        if(num[ch]=='1'+(ch-1)){ //Check if the position is already used
-                num[ch]='X'; //Place X temporarilly -> next will check if this move would lead the player to win
-
-                if(win()==1){ //Check if human will win
-                    num[ch]='1'+(ch-1); //Reset position if human will win
-
-                    return ch; //Blocking the human's winning move
-                }
-
-                num[ch]='1'+(ch-1); //Reset position if no win
+    board_copy.size  = board->size;//copy the size
+    board_copy.moves = board->moves;//copy the number of moves
+    for (row = 0; row < MAX_SIZE; row++) {//copy every square
+        for (column = 0; column < MAX_SIZE; column++) {
+            board_copy.cells[row][column] = board->cells[row][column];
         }
     }
-    return easy(); //If there is no close wins by human - return random move
+
+    computer_symbol = computer_mark;
+    player_symbol   = (computer_mark == 'X') ? 'O' : 'X';
+    //3x3:
+    if (board->size == 3) {
+        num[0] = '0';//num[0] is not used
+        for (position = 1; position <= 9; position++) {
+            board_pos_to_rc(board, position, &row, &column);//square no. to row and column
+            if (board->cells[row][column] == EMPTY_CELL) {//empty square
+                num[position] = '0' + position;//store the number. eg. 5
+            } else {// taken square:
+                num[position] = board->cells[row][column];//store 'x' or 'o'
+            }
+        }
+        if (difficulty == level_easy)   return easy();//random move
+        if (difficulty == level_medium) return medium();//blocks the user
+        return tough();//minimax
+    }
+    //4x4:
+    if (difficulty == level_easy)   return easy4x4(&board_copy);//random move
+    if (difficulty == level_medium) return medium4x4(&board_copy);//blocks the user
+    return tough4x4(&board_copy);//minimax
 }
 
+//plays 1 game. x goes first
+//returns 1 if first wins, 2 if second wins, 0 for a draw
+int play_game(int board_size, Player *first_player, Player *second_player, int difficulty)
+{
+    Board board;//the game board
+    Player *current_player = first_player;//whos turn it is (first starts)
+    int position;//square chosen
+    int row, column;//same square as row and column
+    MoveResult result;
+    GameStatus status = GAME_IN_PROGRESS;//win, draw or still playing
 
+    board_init(&board, board_size);
+
+    while (status == GAME_IN_PROGRESS) {
+
+        if (current_player->is_computer) {
+            position = computer_get_move(&board, current_player->mark, difficulty);//computer picks square
+        } else {//users turn:
+            position = ui_ask_move(&board, current_player);//waits for user input
+        }
+
+        if (board_pos_to_rc(&board, position, &row, &column) == 0) {//square pciked not valid
+            result = MOVE_OUT_OF_RANGE;
+        } else {//if valid square picked:
+            result = board_place(&board, row, column, current_player->mark);//put it in
+        }
+
+        if (result != MOVE_OK) {//move not allowed
+            ui_show_move_error(result);//show why
+            continue;//if tries again
+        }
+
+        status = board_status(&board, current_player->mark);//check if win or draw
+
+        if (status == GAME_IN_PROGRESS) {//game not over
+            current_player = (current_player == first_player) ? second_player : first_player;//switch to other player
+        }
+    }
+
+    if (status == GAME_WIN) {
+        ui_show_game_result(&board, status, current_player);//show winner
+        return (current_player == first_player) ? 1 : 2;//1 = 1st won, 2 = 2nd won
+    }
+
+    ui_show_game_result(&board, status, NULL);
+    return 0;//0 = draw
+}
+
+//asks for board size, game mode, difficulty, names
+void setup_match(int *board_size, int *difficulty, Player *player1, Player *player2)
+{
+    int mode;//1 = player vs player, 2 = player vs computer
+
+    *board_size = ui_ask_board_size();
+    mode  = ui_ask_game_mode()
+
+    *difficulty = level_easy;//default
+    if (mode == mode_player_vs_computer) {
+        *difficulty = ui_ask_difficulty();//ask what difficulty
+    }
+
+    ui_read_name("Player 1 name", player1->name, "Player 1");//player 1 types a name
+    player1->is_computer = 0;//player 1 is person
+    player1->wins = 0;//no wins
+
+    if (mode == mode_player_vs_player) {//2 users (no computer)
+        ui_read_name("Player 2 name", player2->name, "Player 2");//player 2 types a name
+        player2->is_computer = 0;
+    } else {//player vs computer
+        strcpy(player2->name, "Computer");//name computer "computer"
+        player2->is_computer = 1;//player 2 is computer unless otherwise
+    }
+    player2->wins = 0;
+}
+
+//menu option 1: one game
+void play_single_game()
+{
+    Player player1, player2;//2 users
+    int board_size, difficulty;//board size and difficulty
+
+    setup_match(&board_size, &difficulty, &player1, &player2);//asks all questions
+
+    player1.mark = 'X';//player 1 is x (goes first)
+    player2.mark = 'O';//player 2 is o
+    play_game(board_size, &player1, &player2, difficulty);//play the game
+}
+
+//program start:
 int main()
 {
-    srand(time(NULL)); //for generating random moves
+    int choice;//main menu option clicked
 
-    int player = 1, i, ch;
-    char m;
-    char difficulty;
+    srand(time(NULL));//makes computers moves random each game
+    ui_init();//game window
 
-    printf("Please select game difficulty (E=Easy, M=Medium, T=Tough): ");
-    scanf("%c", &difficulty);
+    do {//repeat until quit is clicked
+        choice = ui_main_menu();//show the main menu
 
-
-    //int firstPlayer;
-    //char humanSymbol, computerSymbol;
-
-    do
-    {
-        game();
-        //Future random first player and symbol code:
-        /*firstPlayer = (rand()%2)+1; //Selecting first player - computer or human
-
-        if (rand()%2 == 0){     //Randomising who gets X or O
-            humanSymbol = 'X';
-            computerSymbol = 'O';
+        switch (choice) {
+            case menu_single://1. single game
+                play_single_game();
+                break;
+            case menu_tutorial://2. how to play
+                ui_show_tutorial();
+                break;
+            case menu_quit://3. quit
+                break;
         }
-        else{
-            humanSymbol = 'O';
-            computerSymbol = 'X';
-        }
-        */
+    } while (choice != menu_quit);//stop when quit is clicked
 
-        player = (player % 2) ? 1 : 2;
-
-        if(player == 1){    // If it is players turn, get position input
-            printf("Your turn, enter a number: ");
-            scanf("%d", &ch);
-        }
-        else{  //If computer's turn, get random position
-            printf("Computer's move now...");
-
-            if(difficulty == 'E' ||difficulty == 'e' ) //Checking which difficulty level
-                ch = easy();
-
-            else if(difficulty =='M'||difficulty == 'm' )
-                ch = medium();
-
-            printf("Computer selected position %d\n", ch);
-            _sleep(1000); //wait 1s
-        }
-
-        m = (player == 1) ? 'X' : 'O';
-
-        if (ch == 1 && num[1] == '1')
-            num[1] = m;
-        else if (ch == 2 && num[2] == '2')
-            num[2] = m;
-        else if (ch == 3 && num[3] == '3')
-            num[3] = m;
-        else if (ch == 4 && num[4] == '4')
-            num[4] = m;
-        else if (ch == 5 && num[5] == '5')
-            num[5] = m;
-        else if (ch == 6 && num[6] == '6')
-            num[6] = m;
-        else if (ch == 7 && num[7] == '7')
-            num[7] = m;
-        else if (ch == 8 && num[8] == '8')
-            num[8] = m;
-        else if (ch == 9 && num[9] == '9')
-            num[9] = m;
-        else
-        {
-            printf("Invalid move ");
-            player--;
-            while (getchar() != '\n'); //Forget what was typed
-            _sleep(900); //wait 900ms
-        }
-        i = win();
-        player++;
-
-    } while (i == -1);
-
-    game();
-
-    if (i == 1)
-        printf("==> Player %d wins!\n", --player);
-    else
-        printf("==> Game draw\n");
-
-    getchar(); // Wait for user input before exiting
+    ui_close();
     return 0;
 }
