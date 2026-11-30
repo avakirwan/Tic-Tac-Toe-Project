@@ -1,13 +1,14 @@
 // ui.c - user interface (Member 3)
 // This file draws every screen in the game window using raylib.
 // Each screen is a loop that keeps drawing until the player clicks something.
+//Summary ^
 
 #include <stdlib.h>
 #include <string.h>
 #include "raylib.h"
 #include "ui.h"
 
-//sizes:
+//Sizes:
 #define window_width 1200//width of window
 #define window_height 950//height
 #define button_width 560//buttons width
@@ -18,7 +19,7 @@
 #define board_top 160//top edge of board
 #define max_message_length 80//longest message that can store
 
-//colours:
+//Colours:
 #define main_colour MAROON//colour of the title bar and headings
 #define x_colour RED//colour of X
 #define o_colour BLUE//colour of O
