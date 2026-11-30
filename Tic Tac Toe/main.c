@@ -1,3 +1,7 @@
+//Main.c - glue to the code
+//Memeber 3
+//SUmmary^
+
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
