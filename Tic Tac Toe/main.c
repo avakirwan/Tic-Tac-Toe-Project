@@ -5,11 +5,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <stdio.h>
 
 #include "board.h"
-#include "easy3x3.h"  
-#include "medium3x3.h" 
-#include "tough3x3.h" 
+#include "easy3x3.h"
+#include "medium3x3.h"
+#include "tough3x3.h"
 #include "easy4x4.h"
 #include "medium4x4.h"
 #include "tough4x4.h"
@@ -221,7 +222,7 @@ int main()
                 break;
             case menu_tournament://2. tournament
                 play_tournament();
-                break;  
+                break;
             case menu_tutorial://3. how to play
                 ui_show_tutorial();
                 break;
