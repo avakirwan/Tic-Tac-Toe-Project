@@ -5,16 +5,16 @@
 #define MAX_SIZE 4
 #define EMPTY_CELL ' '
 
-\\the players
+//the players
 #define PLAYER_X 'X'
 #define PLAYER_O 'O'
 
 //Result of a move
 typedef enum {
     MOVE_OK = 0,
-    MOVE_OUT_OF_RANGE,   
+    MOVE_OUT_OF_RANGE,
     MOVE_OCCUPIED,
-    MOVE_INVALID       \\NULL board or player that is not X or O        
+    MOVE_INVALID       //NULL board or player that is not X or O
 } MoveResult;
 
 //Status of the game after a turn
@@ -26,9 +26,9 @@ typedef enum {
 
 //Board structure: Only the top-left size x size part of cells are used
 typedef struct {
-    int  size;                        
-    int  moves;                         
-    char cells[MAX_SIZE][MAX_SIZE];     
+    int  size;
+    int  moves;
+    char cells[MAX_SIZE][MAX_SIZE];
 } Board;
 
 //Set up an empty board: Returns 1 on success, 0 if size is not 3 or 4
@@ -51,4 +51,4 @@ int board_is_full(const Board *b);
 
 GameStatus board_status(const Board *b, char player);
 
-#endif 
+#endif
