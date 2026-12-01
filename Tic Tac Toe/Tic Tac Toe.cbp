@@ -40,10 +40,9 @@
 			<Add library="winmm" />
 			<Add directory="C:/raylib/lib" />
 		</Linker>
-		<Unit filename="board - Copy.c">
+		<Unit filename="board.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="board - Copy.h" />
 		<Unit filename="board.h" />
 		<Unit filename="easy3x3.c">
 			<Option compilerVar="CC" />
