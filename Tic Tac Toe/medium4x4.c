@@ -1,5 +1,4 @@
 #include <stdlib.h>
-#include <time.h>
 
 #include "easy4x4.h"
 #include "board.h"

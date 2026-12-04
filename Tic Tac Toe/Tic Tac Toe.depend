@@ -3,10 +3,9 @@
 	<stdio.h>
 	<stdlib.h>
 
-1796055492 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy3x3.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy3x3.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"easy3x3.h"
 	"tough3x3.h"
 
@@ -30,26 +29,23 @@
 	"tough4x4.h"
 	"ui.h"
 
-1796055492 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium3x3.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium3x3.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"easy3x3.h"
 	"medium3x3.h"
 	"tough3x3.h"
 	"win.h"
 
-1796055492 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough3x3.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough3x3.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"tough3x3.h"
 	"win.h"
 
-1796055492 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\win.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\win.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"easy3x3.h"
 	"medium3x3.h"
 	"tough3x3.h"
@@ -63,24 +59,21 @@
 
 1796118773 c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\board.h
 
-1796055492 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy4x4.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\easy4x4.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"easy4x4.h"
 
-1796118773 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium4x4.c
+1796133122 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\medium4x4.c
 	<stdlib.h>
-	<time.h>
 	"easy4x4.h"
 	"board.h"
 	"medium4x4.h"
 	"tough3x3.h"
 
-1796118773 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough4x4.c
+1796136202 source:c:\users\avaki\onedrive - south east technological university\year 2\tic tac toe project\tic tac toe\tough4x4.c
 	<stdio.h>
 	<stdlib.h>
-	<time.h>
 	"tough4x4.h"
 	"tough3x3.h"
 	"board.h"

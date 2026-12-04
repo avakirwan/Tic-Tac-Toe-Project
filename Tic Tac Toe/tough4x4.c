@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 
 #include "tough4x4.h"
 #include "tough3x3.h"
@@ -9,15 +8,6 @@
 
 //Since the depth can't be too large, start looking at moves in this order
 static int order[16] = {6, 7, 10, 11, 1, 4, 13, 16, 2, 3, 5, 8, 9, 12, 14, 15};
-
-//Checks if board is full
-int moves_left4x4(Board *b){
-    if(board_is_full(b))
-        return 0;
-
-    else
-        return 1;
-}
 
 
 //Checks the board for wins
@@ -169,8 +159,8 @@ int tough4x4(Board *b){
             b->moves--;
 
             if(move_val > score){
-                score = move_val;
-                move = m;
+                score = move_val; //save score
+                move = m;  //position of score
             }
         }
     }
